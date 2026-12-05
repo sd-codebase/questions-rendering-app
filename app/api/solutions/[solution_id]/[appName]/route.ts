@@ -5,6 +5,8 @@ const Urls = {
   jeeadvanced: process.env.NEXT_PUBLIC_JEE_ADVANCED_BASE_URL,
   neet: process.env.NEXT_PUBLIC_NEET_BASE_URL,
   mpscgs: process.env.NEXT_PUBLIC_MPSC_GS_BASE_URL,
+  mhtcetpcm: process.env.NEXT_PUBLIC_MHT_CET_PCM_BASE_URL || "https://mhtcetpcm.entrancemocktest.in",
+  mhtcetpcb: process.env.NEXT_PUBLIC_MHT_CET_PCB_BASE_URL || "https://mhtcetpcb.entrancemocktest.in",
 };
 
 interface RouteContext {
