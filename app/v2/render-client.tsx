@@ -5,7 +5,7 @@ import { ConfigProvider, theme as antdTheme } from "antd";
 import { QuestionApiResponse, QuestionData } from "@/app/types/question";
 import { ImageSizeContext, DEFAULT_IMAGE_SIZE, WIDE_IMAGE_SIZE } from "@/app/components/image-size";
 import { Skeleton } from "./skeleton";
-import { makeTheme } from "./theme";
+import { makeTheme, fill } from "./theme";
 import { parseSolution } from "./solution-parse";
 import { ComingSoon, NoteBlock, OptionBlock, PassageBlock, QuestionBlock, SolutionBlocks } from "./blocks";
 
@@ -92,7 +92,7 @@ export default function RenderClient({ kind, id, thememode, appName, solution, p
     minHeight: "100vh",
     boxSizing: "border-box",
     padding: "12px 12px 8px",
-    background: withBg ? T.bg : "transparent",
+    ...fill(withBg ? T.bg : "transparent"),
     color: T.text,
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Devanagari', 'Noto Sans', sans-serif",
   };
@@ -102,7 +102,7 @@ export default function RenderClient({ kind, id, thememode, appName, solution, p
     content = <Skeleton T={T} review={review} />;
   } else if (state === "error" || !data) {
     content = (
-      <div style={{ background: T.badt, border: `1.5px solid ${T.bad}`, borderRadius: 14, padding: 14, color: T.bad, fontWeight: 600 }}>
+      <div style={{ ...fill(T.badt), border: `1.5px solid ${T.bad}`, borderRadius: 14, padding: 14, color: T.bad, fontWeight: 600 }}>
         {errText || "Failed to load question"}
       </div>
     );

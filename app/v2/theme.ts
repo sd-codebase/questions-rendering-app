@@ -21,11 +21,29 @@ export interface V2Theme {
 
 export const DEFAULT_PRIMARY = "1677ff";
 
-export function cleanPrimary(raw: string | string[] | undefined | null): string {
+// Each app's own primary colour (same values as the apps' config). Apps already in the stores send no ?primary,
+// so the renderer falls back to the colour of the app named in the URL.
+export const APP_PRIMARY: Record<string, string> = {
+  jeemains: "1976d2",
+  neet: "388e3c",
+  jeeadvanced: "7b1fa2",
+  mpscgs: "e65100",
+  mhtcetpcm: "00838f",
+  mhtcetpcb: "ad1457",
+  policebharti: "283593",
+};
+
+export function cleanPrimary(raw: string | string[] | undefined | null, appName?: string): string {
   const v = (Array.isArray(raw) ? raw[0] : raw) ?? "";
   const hex = v.replace(/^#/, "");
-  return /^[0-9a-fA-F]{6}$/.test(hex) ? hex.toLowerCase() : DEFAULT_PRIMARY;
+  if (/^[0-9a-fA-F]{6}$/.test(hex)) return hex.toLowerCase();
+  return (appName && APP_PRIMARY[appName]) || DEFAULT_PRIMARY;
 }
+
+// Solid fills are drawn as a background IMAGE, not a background colour. The apps in the stores inject
+// `* { background-color: transparent !important }` into this page, which would erase every filled block;
+// it does not touch background images, so the blocks keep their fills in old and new apps alike.
+export const fill = (c: string): { backgroundImage: string } => ({ backgroundImage: `linear-gradient(${c}, ${c})` });
 
 const toRgb = (h: string) => [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
 const hex2 = (n: number) => Math.round(n).toString(16).padStart(2, "0");

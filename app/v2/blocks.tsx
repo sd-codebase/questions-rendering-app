@@ -2,7 +2,7 @@
 
 import React from "react";
 import MathExpression from "../components/math-expression";
-import { V2Theme } from "./theme";
+import { V2Theme, fill } from "./theme";
 import { Item, ParsedSolution, Section, SectionKey } from "./solution-parse";
 
 // Block-level styling only. The text inside every block is drawn by the unchanged MathExpression.
@@ -52,7 +52,7 @@ function Head({ T, icon, label, color }: { T: V2Theme; icon: string; label: stri
   const c = color || T.acc;
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-      <span style={{ width: 26, height: 26, borderRadius: 8, background: T.tint, display: "flex", alignItems: "center", justifyContent: "center" }}>
+      <span style={{ width: 26, height: 26, borderRadius: 8, ...fill(T.tint), display: "flex", alignItems: "center", justifyContent: "center" }}>
         <Icon name={icon} color={c} size={16} />
       </span>
       <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", color: c }}>{label}</span>
@@ -67,7 +67,7 @@ const Text = ({ T, exp, resourceUrl }: { T: V2Theme; exp: string; resourceUrl: s
 );
 
 const card = (T: V2Theme, extra?: React.CSSProperties): React.CSSProperties => ({
-  background: T.card,
+  ...fill(T.card),
   border: `1.5px solid ${T.line}`,
   borderRadius: 18,
   padding: 16,
@@ -81,8 +81,8 @@ function Steps({ T, items, resourceUrl }: { T: V2Theme; items: Item[]; resourceU
         const last = i === items.length - 1;
         return (
           <div key={i} style={{ position: "relative", display: "flex", gap: 14, paddingBottom: last ? 0 : 14 }}>
-            {!last && <div style={{ position: "absolute", left: 13, top: 30, bottom: -14, width: 2, background: T.line }} />}
-            <span style={{ width: 28, height: 28, borderRadius: "50%", background: T.acc, color: T.onacc, fontSize: 14, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flex: "none", position: "relative" }}>
+            {!last && <div style={{ position: "absolute", left: 13, top: 30, bottom: -14, width: 2, ...fill(T.line) }} />}
+            <span style={{ width: 28, height: 28, borderRadius: "50%", ...fill(T.acc), color: T.onacc, fontSize: 14, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flex: "none", position: "relative" }}>
               {i + 1}
             </span>
             <div style={{ flex: 1, minWidth: 0, paddingTop: 1 }}>
@@ -100,7 +100,7 @@ function WhyNot({ T, items, resourceUrl }: { T: V2Theme; items: Item[]; resource
     <div>
       {items.map((it, i) => (
         <div key={i} style={{ display: "flex", gap: 10, alignItems: "flex-start", padding: "10px 0", borderTop: `1px solid ${T.line}` }}>
-          <span style={{ minWidth: 26, height: 26, padding: "0 4px", borderRadius: 8, background: T.badt, color: T.bad, fontSize: 13, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flex: "none", marginTop: 1 }}>
+          <span style={{ minWidth: 26, height: 26, padding: "0 4px", borderRadius: 8, ...fill(T.badt), color: T.bad, fontSize: 13, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flex: "none", marginTop: 1 }}>
             {it.label}
           </span>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -121,9 +121,9 @@ function SectionBlock({ T, s, resourceUrl }: { T: V2Theme; s: Section; resourceU
 
   const style: React.CSSProperties =
     s.key === "shortcut"
-      ? { background: T.tint, border: `1.5px dashed ${T.acc}`, borderRadius: 18, padding: 16 }
+      ? { ...fill(T.tint), border: `1.5px dashed ${T.acc}`, borderRadius: 18, padding: 16 }
       : s.key === "remember"
-      ? { background: T.tint2, borderRadius: 18, padding: 16 }
+      ? { ...fill(T.tint2), borderRadius: 18, padding: 16 }
       : card(T);
 
   return (
@@ -136,8 +136,8 @@ function SectionBlock({ T, s, resourceUrl }: { T: V2Theme; s: Section; resourceU
 
 export function AnswerBar({ T, label, value }: { T: V2Theme; label: string; value: string }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 12, background: T.acc, color: T.onacc, borderRadius: 18, padding: "14px 16px" }}>
-      <span style={{ width: 32, height: 32, borderRadius: "50%", background: T.onacc, display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 12, ...fill(T.acc), color: T.onacc, borderRadius: 18, padding: "14px 16px" }}>
+      <span style={{ width: 32, height: 32, borderRadius: "50%", ...fill(T.onacc), display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
         <Icon name="ok" color={T.acc} size={18} w={3} />
       </span>
       <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase" }}>{label}</span>
@@ -186,7 +186,7 @@ export function NoteBlock({ T, note }: { T: V2Theme; note: { kind: "dispute" | "
     </div>
   );
   return (
-    <div style={{ background: bg, border: `1.5px solid ${c}`, borderRadius: 18, padding: 14 }}>
+    <div style={{ ...fill(bg), border: `1.5px solid ${c}`, borderRadius: 18, padding: 14 }}>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         <Icon name={dispute ? "warn" : "info"} color={c} size={22} w={2.4} />
         <span style={{ fontSize: 13, fontWeight: 800, letterSpacing: ".06em", textTransform: "uppercase", color: c }}>
@@ -210,11 +210,11 @@ export function NoteBlock({ T, note }: { T: V2Theme; note: { kind: "dispute" | "
 
 export function QuestionBlock({ T, exp, resourceUrl, pyo }: { T: V2Theme; exp: string; resourceUrl: string; pyo?: string | null }) {
   return (
-    <div style={{ background: T.tint, border: `1.5px solid ${T.line}`, borderRadius: 18, padding: 16 }}>
+    <div style={{ ...fill(T.tint), border: `1.5px solid ${T.line}`, borderRadius: 18, padding: 16 }}>
       <Text T={T} exp={exp} resourceUrl={resourceUrl} />
       {pyo ? (
         <div style={{ marginTop: 12, textAlign: "right" }}>
-          <span style={{ display: "inline-block", fontSize: 12, lineHeight: "16px", fontWeight: 700, letterSpacing: ".03em", color: T.deep, background: T.tint2, borderRadius: 999, padding: "4px 10px" }}>{pyo}</span>
+          <span style={{ display: "inline-block", fontSize: 12, lineHeight: "16px", fontWeight: 700, letterSpacing: ".03em", color: T.deep, ...fill(T.tint2), borderRadius: 999, padding: "4px 10px" }}>{pyo}</span>
         </div>
       ) : null}
     </div>
@@ -223,7 +223,7 @@ export function QuestionBlock({ T, exp, resourceUrl, pyo }: { T: V2Theme; exp: s
 
 export function PassageBlock({ T, exp, resourceUrl }: { T: V2Theme; exp: string; resourceUrl: string }) {
   return (
-    <div style={{ background: T.card, border: `1.5px solid ${T.line}`, borderLeft: `5px solid ${T.acc}`, borderRadius: 14, padding: "14px 16px" }}>
+    <div style={{ ...fill(T.card), border: `1.5px solid ${T.line}`, borderLeft: `5px solid ${T.acc}`, borderRadius: 14, padding: "14px 16px" }}>
       <Text T={T} exp={exp} resourceUrl={resourceUrl} />
     </div>
   );
@@ -231,8 +231,8 @@ export function PassageBlock({ T, exp, resourceUrl }: { T: V2Theme; exp: string;
 
 export function OptionBlock({ T, label, exp, resourceUrl }: { T: V2Theme; label: string; exp: string; resourceUrl: string }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 12, background: T.card, border: `1.5px solid ${T.line}`, borderRadius: 14, padding: "10px 14px", minHeight: 34 }}>
-      <span style={{ width: 32, height: 32, borderRadius: "50%", background: T.tint2, color: T.deep, fontSize: 14, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 12, ...fill(T.card), border: `1.5px solid ${T.line}`, borderRadius: 14, padding: "10px 14px", minHeight: 34 }}>
+      <span style={{ width: 32, height: 32, borderRadius: "50%", ...fill(T.tint2), color: T.deep, fontSize: 14, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
         {label}
       </span>
       <div style={{ flex: 1, minWidth: 0 }}>
