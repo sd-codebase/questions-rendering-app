@@ -196,12 +196,10 @@ export function NoteBlock({ T, note }: { T: V2Theme; note: { kind: "dispute" | "
       <div style={{ ...body(T), marginTop: 8 }}>
         {dispute ? "The answer key and our worked solution do not agree." : "This question has no official answer key."}
       </div>
-      {dispute && (
-        <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
-          {cell("Answer key", note.answer_key ?? "—")}
-          {cell("Model answer", note.model_answer)}
-        </div>
-      )}
+      <div style={{ display: "flex", gap: 10, marginTop: 12 }}>
+        {dispute && cell("Answer key", note.answer_key ?? "—")}
+        {cell("Model answer", note.model_answer)}
+      </div>
     </div>
   );
 }
