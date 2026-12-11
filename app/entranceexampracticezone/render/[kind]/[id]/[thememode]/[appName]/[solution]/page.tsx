@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { Card, Spin, Alert, Flex, Tag, ConfigProvider, theme } from "antd";
 import { QuestionApiResponse, QuestionData } from "@/app/types/question";
 import { Question } from "@/app/components/question";
+import { ImageSizeContext, DEFAULT_IMAGE_SIZE, WIDE_IMAGE_SIZE } from "@/app/components/image-size";
 
 const Urls = {
   jeemains: process.env.NEXT_PUBLIC_JEE_MAINS_BASE_URL,
@@ -97,14 +98,16 @@ export default function RenderPage() {
       : "";
 
     return (
-      <Card title={null} style={{ margin: 0, border: "none" }}>
-        <Question
-          question={questionData}
-          showPyo={solutionFlag}
-          resourceUrl={resourceUrl}
-          solution={questionData.solution ?? null}
-        />
-      </Card>
+      <ImageSizeContext.Provider value={kind === "pyq" ? WIDE_IMAGE_SIZE : DEFAULT_IMAGE_SIZE}>
+        <Card title={null} style={{ margin: 0, border: "none" }}>
+          <Question
+            question={questionData}
+            showPyo={solutionFlag}
+            resourceUrl={resourceUrl}
+            solution={questionData.solution ?? null}
+          />
+        </Card>
+      </ImageSizeContext.Provider>
     );
   };
 
