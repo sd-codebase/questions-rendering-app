@@ -3,6 +3,7 @@ import React, { useEffect } from "react";
 import Latex from "react-latex-next";
 import "katex/dist/katex.min.css";
 import { Image } from "antd";
+import { useImageSize } from "./image-size";
 
 interface CellContentProps {
   exp: string;
@@ -10,6 +11,7 @@ interface CellContentProps {
 }
 const CellContent = ({ exp, resourceUrl }: CellContentProps) => {
   const [snippets, setSnippets] = React.useState<Record<string, any>[]>([]);
+  const size = useImageSize();
 
   useEffect(() => {
     const snippets = splitContent(exp);
@@ -41,12 +43,14 @@ const CellContent = ({ exp, resourceUrl }: CellContentProps) => {
 
   return (
     <td style={{ padding: "0.5rem" }}>
+      {/* Label and picture share a line ("A. [picture]"); long content wraps */}
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
       {snippets?.map((snippet, index) => {
         if (snippet.type === "image") {
           return (
-            <div key={index} style={{ margin: "1rem 0" }}>
+            <div key={index} style={{ margin: "0.25rem 0", maxWidth: "100%" }}>
               <Image
-                height={100}
+                height={size.cellHeight}
                 width={"auto"}
                 alt=""
                 src={imageSrc(resourceUrl, snippet.img)}
@@ -60,6 +64,7 @@ const CellContent = ({ exp, resourceUrl }: CellContentProps) => {
           </div>
         );
       })}
+      </div>
     </td>
   );
 };

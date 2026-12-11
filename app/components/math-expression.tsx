@@ -4,6 +4,7 @@ import "katex/dist/katex.min.css";
 import React, { useEffect } from "react";
 import Latex from "react-latex-next";
 import TableContent from "./table-content";
+import { useImageSize } from "./image-size";
 
 const MathExpressions = ({
   exp,
@@ -13,6 +14,7 @@ const MathExpressions = ({
   resourceUrl: string;
 }) => {
   const [snippets, setSnippets] = React.useState<Record<string, any>[]>([]);
+  const size = useImageSize();
 
   useEffect(() => {
     const snippets = splitContent(exp);
@@ -53,30 +55,34 @@ const MathExpressions = ({
         }
         return { type: "latex", latex: part };
       });
-    // .filter(
-    //   (part) => part.latex || part.img?.trim() || part.tblContent?.trim()
-    // );
-
-    console.log(parts);
+    // A tag on its own line leaves empty pieces at the start and end; drop those so an
+    // option that is only an image sits right beside its a) b) label instead of below it.
+    while (parts.length && parts[0].type === "empty") parts.shift();
+    while (parts.length && parts[parts.length - 1].type === "empty") parts.pop();
     return parts;
   }
 
   if (!snippets.length) return null;
+
+  // Image-only text (an option that is a picture) needs no extra space above and below
+  const imageOnly = snippets.length === 1 && snippets[0].type === "image";
 
   return (
     <div>
       {snippets?.map((snippet, index) => {
         if (snippet.type === "image") {
           return (
-            <div key={index} style={{ margin: "1rem 0" }}>
+            <div key={index} style={{ margin: imageOnly ? "0.25rem 0" : "1rem 0" }}>
               <div>
                 <Image
                   alt=""
                   src={imageSrc(resourceUrl, snippet.img)}
                   fallback="https://ondc.bajajfinservmarkets.in/_next/static/media/no-preview.794963f5.jpg"
                   style={{
-                    maxHeight: 200,
-                    maxWidth: 300,
+                    maxHeight: size.maxHeight,
+                    maxWidth: size.maxWidth,
+                    width: "auto",
+                    height: "auto",
                     borderRadius: 8,
                   }}
                 />
