@@ -19,6 +19,10 @@ export interface QuestionData {
   paragraph?: QuestionParagraph | null;
   // Present only in review mode, when the answer key is disputed or missing (comes with the solution).
   answer_note?: AnswerNote | null;
+  // Present only when the page asks for the solution (review mode).
+  solution?: string | null;
+  // false for previous-year questions that are shown but not counted.
+  is_scored?: boolean;
 }
 
 export interface AnswerNote {
