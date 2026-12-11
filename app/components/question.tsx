@@ -1,7 +1,7 @@
 "use client";
 
 import MathExpression from "./math-expression";
-import { Typography, Flex, Space, Divider } from "antd";
+import { Typography, Flex, Space, Divider, Alert } from "antd";
 
 const { Text } = Typography;
 
@@ -19,6 +19,20 @@ interface QuestionProps {
 export const Question = ({ question, showPyo, resourceUrl, solution }: QuestionProps) => {
   return (
     <Flex vertical style={{ flex: 1, fontSize: "1rem" }} gap={"0.75rem"}>
+      {question.answer_note?.kind === "dispute" ? (
+        <Alert
+          type="error"
+          showIcon
+          message={`Answer dispute: answer key ${question.answer_note.answer_key ?? "—"}, model answer ${question.answer_note.model_answer}`}
+        />
+      ) : null}
+      {question.answer_note?.kind === "no_key" ? (
+        <Alert
+          type="warning"
+          showIcon
+          message={`No answer key. Model answer: ${question.answer_note.model_answer}`}
+        />
+      ) : null}
       {/* Passage (JEE Advanced comprehension questions only) */}
       {question.paragraph?.content ? (
         <>
