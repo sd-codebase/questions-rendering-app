@@ -24,6 +24,7 @@ export default function QuestionPage() {
   const showPyo = params.showPyo as string;
 
   const [questionData, setQuestionData] = useState<QuestionData | null>(null);
+  const [solution, setSolution] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -49,6 +50,20 @@ export default function QuestionPage() {
 
         if (apiResponse.data) {
           setQuestionData(apiResponse.data);
+
+          // Review mode (showPyo = "yes"): also load the solution and show it after the options.
+          setSolution(null);
+          if (showPyo?.toLowerCase() === "yes") {
+            try {
+              const sr = await fetch(`/api/solutions/${id}/${appName}`);
+              if (sr.ok) {
+                const sj = await sr.json();
+                setSolution(sj?.data?.solution ?? null);
+              }
+            } catch {
+              // no solution available: show the question alone
+            }
+          }
         } else {
           setError("Invalid response format");
         }
@@ -64,7 +79,7 @@ export default function QuestionPage() {
     if (id && appName) {
       fetchQuestion();
     }
-  }, [id, appName]);
+  }, [id, appName, showPyo]);
 
   const isDark = thememode === "dark";
   const { defaultAlgorithm, darkAlgorithm } = theme;
@@ -104,6 +119,7 @@ export default function QuestionPage() {
           question={questionData}
           showPyo={showPyo}
           resourceUrl={resourceUrl}
+          solution={solution}
         />
       </Card>
     );

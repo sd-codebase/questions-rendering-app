@@ -13,9 +13,10 @@ interface QuestionProps {
   question: Record<string, any>;
   showPyo: string;
   resourceUrl: string;
+  solution?: string | null;
 }
 
-export const Question = ({ question, showPyo, resourceUrl }: QuestionProps) => {
+export const Question = ({ question, showPyo, resourceUrl, solution }: QuestionProps) => {
   return (
     <Flex vertical style={{ flex: 1, fontSize: "1rem" }} gap={"0.75rem"}>
       {/* Passage (JEE Advanced comprehension questions only) */}
@@ -62,6 +63,15 @@ export const Question = ({ question, showPyo, resourceUrl }: QuestionProps) => {
               </Flex>
             )
           )}
+        </>
+      ) : null}
+      {/* Solution (review mode: the apps send showPyo="yes"; quiz mode sends "no") */}
+      {solution ? (
+        <>
+          <Divider orientation="left" style={{ margin: "0.5rem 0" }}>
+            Solution
+          </Divider>
+          <MathExpression exp={solution} resourceUrl={resourceUrl} />
         </>
       ) : null}
     </Flex>
