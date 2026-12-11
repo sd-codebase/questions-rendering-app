@@ -59,6 +59,9 @@ export default function QuestionPage() {
               if (sr.ok) {
                 const sj = await sr.json();
                 setSolution(sj?.data?.solution ?? null);
+                if (sj?.data?.answer_note) {
+                  setQuestionData((prev) => (prev ? { ...prev, answer_note: sj.data.answer_note } : prev));
+                }
               }
             } catch {
               // no solution available: show the question alone
