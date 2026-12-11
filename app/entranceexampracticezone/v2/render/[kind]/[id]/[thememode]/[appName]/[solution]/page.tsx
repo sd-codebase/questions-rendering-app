@@ -18,7 +18,7 @@ export default async function Page({
 }) {
   const { kind, id, thememode, appName, solution } = await params;
   const sp = await searchParams;
-  const primary = cleanPrimary(sp.primary);
+  const primary = cleanPrimary(sp.primary, appName);
   const withBg = sp.bg === "1"; // preview in a normal browser tab; the apps leave the page transparent
 
   const valid = KINDS.includes(kind) && ID_RE.test(id) && APPS.includes(appName);

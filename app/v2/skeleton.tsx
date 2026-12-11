@@ -1,5 +1,5 @@
 import React from "react";
-import { V2Theme } from "./theme";
+import { V2Theme, fill } from "./theme";
 
 // Loading skeleton: CSS only (no antd, no JS), so it is part of the first HTML the browser paints.
 // Matches the frozen design boards S1-S4 (quiz: question + options, review: + solution parts).
@@ -9,7 +9,7 @@ const bar = (T: V2Theme, w: string, h = 14, mt = 0): React.CSSProperties => ({
   height: h,
   borderRadius: 7,
   marginTop: mt,
-  background: `linear-gradient(90deg, ${T.tint2} 25%, ${T.dark ? T.tint : "#FFFFFF"} 50%, ${T.tint2} 75%)`,
+  backgroundImage: `linear-gradient(90deg, ${T.tint2} 25%, ${T.dark ? T.tint : "#FFFFFF"} 50%, ${T.tint2} 75%)`,
   backgroundSize: "200% 100%",
   animation: "qr2-sh 1.4s linear infinite",
 });
@@ -18,10 +18,10 @@ const circ = (T: V2Theme, d = 32): React.CSSProperties => ({
   height: d,
   borderRadius: "50%",
   flex: "none",
-  background: T.tint2,
+  ...fill(T.tint2),
 });
 const box = (T: V2Theme, tinted = false): React.CSSProperties => ({
-  background: tinted ? T.tint : T.card,
+  ...fill(tinted ? T.tint : T.card),
   border: `1.5px solid ${T.line}`,
   borderRadius: 18,
   padding: 16,
@@ -53,7 +53,7 @@ export function Skeleton({ T, review }: { T: V2Theme; review: boolean }) {
         {["70%", "56%", "80%", "48%"].map((w, i) => (
           <div
             key={i}
-            style={{ display: "flex", alignItems: "center", gap: 12, background: T.card, border: `1.5px solid ${T.line}`, borderRadius: 14, padding: "10px 14px", minHeight: 34 }}
+            style={{ display: "flex", alignItems: "center", gap: 12, ...fill(T.card), border: `1.5px solid ${T.line}`, borderRadius: 14, padding: "10px 14px", minHeight: 34 }}
           >
             <div style={circ(T)} />
             <div style={bar(T, w)} />
@@ -87,7 +87,7 @@ export function Skeleton({ T, review }: { T: V2Theme; review: boolean }) {
               </div>
             ))}
           </Card>
-          <div style={{ height: 58, borderRadius: 18, background: T.tint2 }} />
+          <div style={{ height: 58, borderRadius: 18, ...fill(T.tint2) }} />
         </>
       )}
     </div>
