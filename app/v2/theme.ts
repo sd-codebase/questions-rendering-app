@@ -30,7 +30,7 @@ export const APP_PRIMARY: Record<string, string> = {
   mpscgs: "e65100",
   mhtcetpcm: "00838f",
   mhtcetpcb: "ad1457",
-  policebharti: "283593",
+  policebharti: "7a5c2e",
 };
 
 export function cleanPrimary(raw: string | string[] | undefined | null, appName?: string): string {
