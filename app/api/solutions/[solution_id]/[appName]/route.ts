@@ -39,6 +39,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
     const response = await fetch(`${EXTERNAL_API_BASE}/${solution_id}`, {
       headers: {
         "Content-Type": "application/json",
+        "X-App-Key": appName,
       },
       next: { revalidate: 3600 },
     });

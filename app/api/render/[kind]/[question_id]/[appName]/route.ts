@@ -41,7 +41,7 @@ export async function GET(request: NextRequest, context: RouteContext) {
     const base = `${Urls[appName as keyof typeof Urls]}/api/public/render`;
 
     const response = await fetch(`${base}/${kind}/${question_id}?solution=${solution}`, {
-      headers: { "Content-Type": "application/json" },
+      headers: { "Content-Type": "application/json", "X-App-Key": appName },
       next: { revalidate: 3600 },
     });
 
